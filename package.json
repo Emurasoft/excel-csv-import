@@ -7,7 +7,7 @@
 	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"build": "bun build ./index.html --outdir=build --production --splitting --sourcemap=linked --check && cp -R static build",
-		"devServer": "webpack serve --config webpack/dev.js",
+		"devServer": "bun devServer.js",
 		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'bun check'",
 		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'bun check'",
 		"test": "jest",
