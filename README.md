@@ -19,7 +19,7 @@ Requires bun.
    2. Go to Home > Add-ins > Advanced.
    3. In the Office Add-ins dialog window, click Upload My Add-in. Upload `manifests/dev.manifest.xml`.
 
-3. Run the following commands to start webpack-dev-server.
+3. Run the following commands to start the dev server.
 
 ```none
 bun i
