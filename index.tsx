@@ -2,6 +2,8 @@ import * as React from 'react';
 import queryString from 'query-string';
 import { PAGE_IMPORT, PAGE_EXPORT, PAGE_ABOUT, PAGE_LICENSE_INFORMATION } from './Pages';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import Import from './components/Import';
+import Export from './components/Export';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ExtraArg, init, useAppDispatch } from './action';
 import { Provider } from 'react-redux';
@@ -13,8 +15,6 @@ import { webDarkTheme, webLightTheme } from '@fluentui/react-theme';
 import { FluentProvider } from '@fluentui/react-components';
 import { Container, createRoot } from 'react-dom/client';
 
-const Import = React.lazy(() => import('./components/Import'));
-const Export = React.lazy(() => import('./components/Export'));
 const About = React.lazy(() => import('./components/About'));
 const LicenseInformation = React.lazy(() => import('./components/LicenseInformation'));
 
