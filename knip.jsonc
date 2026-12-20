@@ -1,0 +1,16 @@
+{
+	"entry": [
+		"index.tsx",
+		// Run by hand, so no other file imports them
+		"sourceMap.js",
+		"generateCSV.js",
+		"components/generateEncodingList.js",
+		"components/licenses/generateThirdPartyLicenses.js",
+	],
+	"ignoreDependencies": [
+		// Provides the Office and Excel globals through "types" in tsconfig.json
+		"@types/office-js",
+		// The test environment set in bunfig.toml
+		"happy-dom",
+	],
+}
