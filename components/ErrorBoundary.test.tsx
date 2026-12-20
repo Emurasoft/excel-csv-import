@@ -1,6 +1,6 @@
 import { ErrorBoundary } from './ErrorBoundary';
 import * as React from 'react';
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from 'bun:test';
 import { render } from '@testing-library/react';
 import { JSX } from 'react';
 
@@ -27,7 +27,7 @@ describe('ErrorBoundary', () => {
 				<BuggyComponent />
 			</ErrorBoundary>,
 		);
-		expect(errorBoundary.getByRole('textbox').textContent.includes(msg));
+		expect((errorBoundary.getByRole('textbox') as HTMLTextAreaElement).value).toContain(msg);
 
 		console.error = consoleError;
 	});

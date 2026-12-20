@@ -1,17 +1,14 @@
 import Export from './Export';
 import * as React from 'react';
-import { ExportOptions, NewlineSequence, Parser } from '../parser';
+import { ExportOptions, NewlineSequence } from '../parser';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { reducer } from '../reducer';
 import { configureStore } from '@reduxjs/toolkit';
-import { describe, expect, jest, test } from '@jest/globals';
-import { any, anyFunction, mock } from 'jest-mock-extended';
+import { describe, expect, mock, test } from 'bun:test';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { init, useAppDispatch } from '../action';
-
-jest.mock('../parser');
 
 function Initializer({ children }: { children: React.ReactNode }): React.ReactNode {
 	void useAppDispatch()(init());
@@ -35,10 +32,10 @@ describe('Export', () => {
 		window.localStorage.clear();
 		window.localStorage.setItem('app-firstVisit', 'false');
 
-		const parser = mock<Parser>();
-		parser.csvStringAndName
-			.calledWith(any(), any())
-			.mockReturnValue(Promise.resolve({ string: 'export result', name: '' }));
+		const parser = {
+			init: mock(),
+			csvStringAndName: mock(() => Promise.resolve({ string: 'export result', name: '' })),
+		};
 
 		const store = configureStore({
 			reducer,
@@ -65,7 +62,7 @@ describe('Export', () => {
 			newline: NewlineSequence.LF,
 		};
 
-		expect(parser.csvStringAndName).toHaveBeenCalledWith(expected, anyFunction());
+		expect(parser.csvStringAndName).toHaveBeenCalledWith(expected, expect.any(Function));
 
 		expect(wrapper.queryByText('export result')).not.toBeNull();
 	});

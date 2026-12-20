@@ -10,6 +10,6 @@
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
 		"esModuleInterop": true,
-		"types": ["office-js"]
+		"types": ["office-js", "bun"]
 	}
 }

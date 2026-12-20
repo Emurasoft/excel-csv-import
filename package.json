@@ -9,7 +9,7 @@
 		"devServer": "bun devServer.js",
 		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'bun check'",
 		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'bun check'",
-		"test": "jest",
+		"test": "bun test",
 		"validateManifest": "validate-office-addin manifests/dev.manifest.xml && validate-office-addin manifests/prod.manifest.xml"
 	},
 	"dependencies": {
@@ -18,15 +18,12 @@
 		"@fluentui/react-components": "^9.75.3",
 		"@fluentui/react-icons": "^2.0.348",
 		"@fluentui/react-theme": "^9.2.3",
-		"@griffel/jest-serializer": "^1.1.43",
-		"@jest/globals": "^30.5.2",
-		"@microsoft/load-themed-styles": "^2.2.35",
 		"@microsoft/office-js": "^2.0.0",
 		"@reduxjs/toolkit": "^2.16.0",
 		"@testing-library/dom": "^10.4.2",
-		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.3",
 		"@testing-library/user-event": "^14.6.15",
+		"@types/bun": "^1.4.5",
 		"@types/file-saver": "^2.0.7",
 		"@types/office-js": "^1.0.618",
 		"@types/papaparse": "^5.5.3",
@@ -38,13 +35,7 @@
 		"cross-env": "^10.1.0",
 		"file-saver": "^2.0.5",
 		"globals": "^17.15.0",
-		"ignore-styles": "^5.0.1",
-		"jest": "^30.5.2",
-		"jest-environment-jsdom": "^30.5.2",
-		"jest-fixed-jsdom": "^0.0.11",
-		"jest-mock-extended": "^4.0.2",
-		"jest-util": "^30.5.1",
-		"jsdom-global": "^3.0.2",
+		"happy-dom": "^21.0.4",
 		"node-fetch": "^3.3.2",
 		"office-addin-validator": "^1.0.5",
 		"oxfmt": "^0.83.0",
@@ -58,10 +49,7 @@
 		"react-router": "^8.5.5",
 		"react-router-dom": "^7.18.8",
 		"scheduler": "^0.28.0",
-		"source-map": "^0.8.0",
-		"ts-jest": "^29.4.15",
-		"ts-node": "^10.9.2",
-		"typescript": "npm:@typescript/typescript6@^6.0.2"
+		"source-map": "^0.8.0"
 	},
 	"packageManager": "bun@1.5.0"
 }
