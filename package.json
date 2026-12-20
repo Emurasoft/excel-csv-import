@@ -4,11 +4,12 @@
 	"license": "MIT",
 	"author": "Makoto",
 	"repository": "https://github.com/Emurasoft/excel-csv-import.git",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"build": "webpack --config webpack/prod.js",
 		"devServer": "webpack serve --config webpack/dev.js",
-		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'tsc --noEmit'",
-		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'tsc --noEmit'",
+		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'bun check'",
+		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'bun check'",
 		"test": "jest",
 		"validateManifest": "validate-office-addin manifests/dev.manifest.xml && validate-office-addin manifests/prod.manifest.xml"
 	},
