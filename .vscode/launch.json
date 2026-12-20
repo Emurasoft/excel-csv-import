@@ -17,8 +17,8 @@
 			"type": "node",
 			"request": "launch",
 			"name": "Typescript",
-			"runtimeExecutable": "npx",
-			"runtimeArgs": ["tsc", "--noEmit"],
+			"runtimeExecutable": "bun",
+			"runtimeArgs": ["check"],
 			"outputCapture": "std"
 		},
 		{

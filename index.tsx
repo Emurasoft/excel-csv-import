@@ -13,12 +13,10 @@ import { webDarkTheme, webLightTheme } from '@fluentui/react-theme';
 import { FluentProvider } from '@fluentui/react-components';
 import { Container, createRoot } from 'react-dom/client';
 
-const Import = React.lazy(() => import(/* webpackChunkName: 'import', webpackPrefetch: true */ './components/Import'));
-const Export = React.lazy(() => import(/* webpackChunkName: 'export', webpackPrefetch: true */ './components/Export'));
-const About = React.lazy(() => import(/* webpackChunkName: 'about' */ './components/About'));
-const LicenseInformation = React.lazy(
-	() => import(/* webpackChunkName: 'license' */ './components/LicenseInformation'),
-);
+const Import = React.lazy(() => import('./components/Import'));
+const Export = React.lazy(() => import('./components/Export'));
+const About = React.lazy(() => import('./components/About'));
+const LicenseInformation = React.lazy(() => import('./components/LicenseInformation'));
 
 const extraArg: ExtraArg = { parser: new Parser() };
 const store = configureStore({

@@ -5,17 +5,14 @@
 	"author": "Makoto",
 	"repository": "https://github.com/Emurasoft/excel-csv-import.git",
 	"scripts": {
-		"build": "webpack --config webpack/prod.js",
-		"devServer": "webpack serve --config webpack/dev.js",
-		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'tsc --noEmit'",
-		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'tsc --noEmit'",
+		"build": "bun build ./index.html --outdir=build --production --splitting --sourcemap=linked --check && cp -R static build",
+		"devServer": "bun devServer.js",
+		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'bun check'",
+		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'bun check'",
 		"test": "jest",
 		"validateManifest": "validate-office-addin manifests/dev.manifest.xml && validate-office-addin manifests/prod.manifest.xml"
 	},
 	"dependencies": {
-		"@babel/core": "^8.1.9",
-		"@babel/polyfill": "^7.12.1",
-		"@babel/preset-env": "^8.1.5",
 		"@eslint/eslintrc": "^3.3.7",
 		"@eslint/js": "^10.0.1",
 		"@fluentui/react-components": "^9.75.3",
@@ -37,17 +34,10 @@
 		"@types/react-dom": "^19.3.0",
 		"@types/react-router-dom": "^5.3.3",
 		"@types/scheduler": "^0.28.0",
-		"@typescript/native": "npm:typescript@^7.1.2",
-		"babel-loader": "^10.1.1",
-		"babel-plugin-polyfill-corejs3": "^1.0.0",
 		"concurrently": "^10.1.0",
-		"copy-webpack-plugin": "^14.0.0",
-		"core-js": "^3.52.0",
 		"cross-env": "^10.1.0",
-		"css-loader": "^7.1.5",
 		"file-saver": "^2.0.5",
 		"globals": "^17.15.0",
-		"html-webpack-plugin": "^5.6.8",
 		"ignore-styles": "^5.0.1",
 		"jest": "^30.5.2",
 		"jest-environment-jsdom": "^30.5.2",
@@ -69,14 +59,9 @@
 		"react-router-dom": "^7.18.8",
 		"scheduler": "^0.28.0",
 		"source-map": "^0.8.0",
-		"style-loader": "^4.0.0",
 		"ts-jest": "^29.4.15",
-		"ts-loader": "^10.0.0",
 		"ts-node": "^10.9.2",
-		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"webpack": "^5.114.1",
-		"webpack-cli": "^7.3.3",
-		"webpack-dev-server": "^6.4.1",
-		"webpack-merge": "^6.0.1"
-	}
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
+	},
+	"packageManager": "bun@1.5.0"
 }
