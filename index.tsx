@@ -84,4 +84,7 @@ function ParamRouter() {
 	}
 }
 
-createRoot(document.getElementById('root') as Container).render(<App />);
+// Office.context, which has the theme, does not exist until Office is ready
+void Office.onReady(() => {
+	createRoot(document.getElementById('root') as Container).render(<App />);
+});
