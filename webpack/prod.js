@@ -11,7 +11,11 @@ module.exports = merge(common, {
 		rules: [
 			{
 				test: /\.tsx?$/,
-				use: ['babel-loader', 'ts-loader'],
+				use: [
+					'babel-loader',
+					// "typescript" is the 6.0 compatibility package, but ts-loader needs 7.1 or later
+					{ loader: 'ts-loader', options: { compiler: '@typescript/native' } },
+				],
 			},
 			{
 				test: /\.css$/,
