@@ -18,6 +18,6 @@ describe('ProgressBarWithStopButton', () => {
 
 		await userEvent.click(wrapper.getByRole('button'));
 
-		expect(clicked);
+		expect(clicked).toBe(true);
 	});
 });

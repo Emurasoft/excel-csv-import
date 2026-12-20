@@ -27,7 +27,7 @@ describe('ErrorBoundary', () => {
 				<BuggyComponent />
 			</ErrorBoundary>,
 		);
-		expect(errorBoundary.getByRole('textbox').textContent.includes(msg));
+		expect((errorBoundary.getByRole('textbox') as HTMLTextAreaElement).value).toContain(msg);
 
 		console.error = consoleError;
 	});
