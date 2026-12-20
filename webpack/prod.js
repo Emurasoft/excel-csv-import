@@ -24,4 +24,8 @@ module.exports = merge(common, {
 		],
 	},
 	devtool: 'source-map', // source-map gets the most accurate traces
+	optimization: {
+		// Temporary: webpack 5.114's built-in minifier breaks react-dom, which leaves the page blank
+		minimize: false,
+	},
 });
