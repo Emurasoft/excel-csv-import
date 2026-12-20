@@ -6,7 +6,7 @@
 	"repository": "https://github.com/Emurasoft/excel-csv-import.git",
 	"packageManager": "bun@1.5.0",
 	"scripts": {
-		"build": "webpack --config webpack/prod.js",
+		"build": "bun build ./index.html --outdir=build --production --splitting --sourcemap=linked --check && cp -R static build",
 		"devServer": "webpack serve --config webpack/dev.js",
 		"lint": "concurrently -g -r 'oxlint --format=github' 'oxfmt --check' 'bun check'",
 		"lint:fix": "concurrently -g 'oxlint --fix' 'oxfmt' 'bun check'",
