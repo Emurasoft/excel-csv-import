@@ -1,13 +1,12 @@
 import Import from './Import';
 import * as React from 'react';
-import { ImportOptions, InputType, NewlineSequence, NumberFormat, Parser } from '../parser';
+import { ImportOptions, InputType, NewlineSequence, NumberFormat } from '../parser';
 import { reducer } from '../reducer';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { configureStore } from '@reduxjs/toolkit';
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, mock, test } from 'bun:test';
 import { init, useAppDispatch } from '../action';
-import { any, anyFunction, mock } from 'jest-mock-extended';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -33,8 +32,10 @@ describe('Import', () => {
 		window.localStorage.clear();
 		window.localStorage.setItem('app-firstVisit', 'false');
 
-		const parser = mock<Parser>();
-		parser.importCSV.calledWith(any(), any()).mockReturnValue(Promise.resolve([]));
+		const parser = {
+			init: mock(),
+			importCSV: mock(() => Promise.resolve([])),
+		};
 
 		const store = configureStore({
 			reducer,
@@ -68,6 +69,6 @@ describe('Import', () => {
 			encoding: '',
 			numberFormat: NumberFormat.Text,
 		};
-		expect(parser.importCSV).toHaveBeenCalledWith(expected, anyFunction());
+		expect(parser.importCSV).toHaveBeenCalledWith(expected, expect.any(Function));
 	});
 });

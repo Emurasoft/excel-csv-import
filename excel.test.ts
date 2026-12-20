@@ -1,6 +1,6 @@
 import * as ExcelAPI from './excel';
 import * as assert from 'assert';
-import { describe, test, expect } from '@jest/globals';
+import { describe, test, expect } from 'bun:test';
 
 describe('ExcelAPI', () => {
 	test('_maxLength', () => {

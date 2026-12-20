@@ -16,7 +16,7 @@ import {
 import { ParseConfig } from 'papaparse';
 import assert from 'assert';
 import { Shape } from './excel';
-import { describe, test } from '@jest/globals';
+import { describe, test } from 'bun:test';
 
 const progressCallback = (progress: any): void => {
 	assert.strictEqual(progress, 0.0);

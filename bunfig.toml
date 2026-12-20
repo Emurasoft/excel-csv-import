@@ -1,2 +1,6 @@
 [install]
 minimumReleaseAge = 259200 # 3 days
+
+[test]
+environment = "happy-dom"
+preload = ["./test/setup.ts"]
