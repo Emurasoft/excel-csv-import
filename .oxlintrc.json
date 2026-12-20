@@ -24,6 +24,7 @@
 		"react/react-in-jsx-scope": "off",
 		"typescript/no-shadow": "off",
 		"typescript/no-unsafe-type-assertion": "off",
+		"typescript/no-unsafe-enum-assignment": "off",
 		"typescript/consistent-return": "off",
 		"no-underscore-dangle": "off",
 		"no-unassigned-import": "off",
